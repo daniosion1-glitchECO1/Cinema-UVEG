@@ -1,0 +1,33 @@
+<section class="catalogo">
+  <h2>Películas Mejor Valoradas</h2>
+
+  <!-- Componente hijo: aparece cuando el usuario presiona una película -->
+  <app-movie-detail
+    *ngIf="peliculaSeleccionadaId"
+    [movieId]="peliculaSeleccionadaId"
+  ></app-movie-detail>
+
+  <div class="grid-peliculas" *ngIf="peliculas$ | async as peliculas; else cargando">
+    <article
+      class="card-pelicula"
+      *ngFor="let peli of peliculas"
+      (click)="seleccionarPelicula(peli.id)"
+      [class.activa]="peli.id === peliculaSeleccionadaId"
+    >
+      <img
+        *ngIf="peli.poster_path"
+        [src]="'https://image.tmdb.org/t/p/w300' + peli.poster_path"
+        [alt]="peli.title"
+      />
+      <div class="card-body">
+        <h3>{{ peli.title }}</h3>
+        <p class="rating"> {{ peli.vote_average | number:'1.1-1' }}</p>
+        <p class="fecha">{{ peli.release_date | date:'yyyy' }}</p>
+      </div>
+    </article>
+  </div>
+
+  <ng-template #cargando>
+    <p class="cargando">Cargando películas desde TMDB...</p>
+  </ng-template>
+</section>

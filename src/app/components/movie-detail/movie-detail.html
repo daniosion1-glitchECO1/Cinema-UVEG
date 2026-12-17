@@ -1,0 +1,30 @@
+<section class="detalle-contenedor" *ngIf="pelicula$ | async as pelicula">
+  <div class="detalle-card">
+    <img
+      *ngIf="pelicula.poster_path"
+      [src]="'https://image.tmdb.org/t/p/w300' + pelicula.poster_path"
+      [alt]="pelicula.title"
+      class="detalle-poster"
+    />
+
+    <div class="detalle-info">
+      <h2>{{ pelicula.title }}</h2>
+      <p class="tagline" *ngIf="pelicula.tagline">"{{ pelicula.tagline }}"</p>
+
+      <div class="generos">
+        <span class="badge" *ngFor="let g of pelicula.genres">{{ g.name }}</span>
+      </div>
+
+      <p class="sinopsis">
+        {{ pelicula.overview || 'Sin descripción disponible en español.' }}
+      </p>
+
+      <ul class="datos-extra">
+        <li><strong>Estreno:</strong> {{ pelicula.release_date | date:'dd/MM/yyyy' }}</li>
+        <li><strong>Duración:</strong> {{ pelicula.runtime }} min</li>
+        <li><strong>Calificación:</strong>  {{ pelicula.vote_average | number:'1.1-1' }} / 10</li>
+        <li><strong>Estado:</strong> {{ pelicula.status }}</li>
+      </ul>
+    </div>
+  </div>
+</section>

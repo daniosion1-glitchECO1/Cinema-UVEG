@@ -1,0 +1,37 @@
+.navbar {
+  background-color: #141414;
+  border-bottom: 3px solid #e50914;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar h1 {
+  color: #05c7e9;
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+}
+
+.navbar span {
+  background-color: #eb0909;
+  color: #0d0d0d;
+  font-weight: bold;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+}
+
+.contenedor {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 0.5rem;
+    text-align: center;
+  }
+}
